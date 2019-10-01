@@ -57,6 +57,6 @@ Edit `${CONDA_PREFIX}/etc/conda/deactivate.d/env_vars.sh` to look like the follo
 unset PASTA_TOOLS_DEVDIR
 ```
 
-Deactivate and re-activate the Conda environment set the environment variable. You should not be able to run BAD_Mutations with all its dependencies.
+Deactivate and re-activate the Conda environment set the environment variable. You should now be able to run BAD_Mutations with all its dependencies.
 
 If you cannot use Conda, then these packages are available in most package managers for Linux. They are also available via [Homebrew](https://brew.sh/) for MacOS.
