@@ -10,4 +10,5 @@ The latest stable release of BAD_Mutations is [1.0](https://github.com/MorrellLA
 
 For the latest changes to the code, clone the GitHub repository. For the latest untested changes, check out the [dev branch](https://github.com/MorrellLAB/BAD_Mutations/tree/dev).
 
-## Quick Start
+## Usage Guide
+For a quick refresher on BAD_Mutations usage, please see the [quickstart](Quickstart) guide. For an exhaustive explanation, see the [manual](Manual_v1.0).
