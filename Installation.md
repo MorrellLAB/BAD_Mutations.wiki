@@ -24,7 +24,7 @@ BAD_Mutations requires the following packages:
 - [FastTree](http://www.microbesonline.org/fasttree/)
 - [BioPython](https://biopython.org/)
 
-The YAML file provided in `Supporting/bad_mutations.yml` defines a [Conda](https://docs.conda.io/en/latest/) environment for BAD_Mutations. To install the Conda environment, run the following:
+The YAML file provided in `Supporting/bad_mutations.yml` defines a [Conda](https://docs.conda.io/en/latest/) environment for BAD_Mutations. To install the Conda environment, run the following commands. **Note** if you are running on [MSI](https://www.msi.umn.edu/) systems, then you must run `module load python3` before using `conda`:
 
 ```bash
 conda env create -f /path/to/BAD_Mutations/Supporting/bad_mutations.yml
