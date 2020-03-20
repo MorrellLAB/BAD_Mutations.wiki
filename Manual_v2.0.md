@@ -46,7 +46,7 @@ The one-letter amino acid code for the derived state of the variant is shown on 
 [Return to TOC](#toc)
 
 # <a name="citation"></a>Citation
-The model used to estimate codon conservation and predict which variants are deleterious is reported in Chun and Fay (2009). The actual software package is first used in [Kono *et al.* (2016)](http://mbe.oxfordjournals.org/content/33/9/2307), with the [preprint](http://biorxiv.org/content/early/2016/05/12/033175) available in BioRxiv. `BAD_Mutations` has a formal publication (Kono et al., 2017) with [preprint version](https://www.biorxiv.org/content/early/2017/02/27/112318).
+The model used to estimate codon conservation and predict which variants are deleterious is reported in Chun and Fay (2009). The actual software package is first used in [Kono *et al.* (2016)](https://doi.org/10.1093/molbev/msw102), with the [preprint](http://biorxiv.org/content/early/2016/05/12/033175) available in BioRxiv. `BAD_Mutations` has a formal publication [Kono *et al.* (2018)](https://doi.org/10.1534/g3.118.200563) with [preprint version](https://www.biorxiv.org/content/early/2017/02/27/112318).
 
 `BAD_Mutations` was primarily written by Thomas J.Y. Kono and Paul J. Hoffman. The HYPHY script for estimating codon conservation was written by Justin C. Fay. Testing was performed by Chaochih Liu, Felipe Reyes, and Skylar Wyant. Rigorous comparison to related software was performed by Justin C. Fay and Li Lei.
 
@@ -82,6 +82,7 @@ Refer to each software's README or installation notes for installation instructi
 `BAD_Mutations` comes with a [Conda](https://docs.conda.io/en/latest/) environment file that will install the required dependencies for you. To use it, you must have an installation of Python 3 and the Conda framework. Once that is installed, you can install the environment by running
 
 ```bash
+git clone https://github.com/MorrellLAB/BAD_Mutations.git
 conda env create -f /path/to/BAD_Mutations/Supporting/bad_mutations.yml
 ```
 This will take at least a few minutes to collect all of the required packages and install them. Once that is finished, activate the environment:
@@ -132,7 +133,7 @@ conda activate bad_mutations
 [Return to TOC](#toc)
 
 # <a name="inputs"></a>Input Files
-Input files should be plain text with UNIX line endings (LF). `BAD_Mutations` takes a FASTA file containing the query coding sequence, and a text file with the list of codons to predict. The coding sequence does not have to start with ATG, but it should be supplied in the 5\(^{\prime}\) to 3\(^{\prime}\) direction, and its length should be a multiple of 3. The codons should be supplied as numerical offsets with respect to the provided FASTA file, with counting starting from 1 and one codon listed per line. The substitutions file may optionally have a second field with a SNP identifier.
+Input files should be plain text with UNIX line endings (LF). `BAD_Mutations` takes a FASTA file containing the query coding sequence, and a text file with the list of codons to predict. The coding sequence does not have to start with ATG, but it should be supplied in the 5ʹ to 3ʹ direction, and its length should be a multiple of 3. The codons should be supplied as numerical offsets with respect to the provided FASTA file, with counting starting from 1 and one codon listed per line. The substitutions file may optionally have a second field with a SNP identifier.
 
 There is no programmatic means of enforcing the consistency of directionality between the FASTA file and the substitutions file. This means it is possible to submit them in the reverse order, but keep in mind that the coordinates must match in order for the predictions to be valid.
 
