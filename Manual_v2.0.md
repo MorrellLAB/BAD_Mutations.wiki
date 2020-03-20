@@ -61,6 +61,14 @@ or download a stable release as a ZIP file.
 
 [Return to TOC](#toc)
 
+## `dev` Functionality
+To access experimental functionality in the `dev` branch of BAD_Mutations, "checkout" the `dev` branch of the repository:
+
+```bash
+cd BAD_Mutations/
+git checkout dev
+```
+
 # <a name="dependencies"></a>Dependencies
 `BAD_Mutations` is written to run in a UNIX-like environment. It has been successfully run on both Apple OS X and GNU/Linux. It is not supported on Microsoft Windows. It has not been tested on other variants of commercial UNIX.
 
