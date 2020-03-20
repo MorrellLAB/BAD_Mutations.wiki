@@ -23,6 +23,7 @@ BAD_Mutations requires the following packages:
 - [MAFFT](https://mafft.cbrc.jp/alignment/software/)
 - [FastTree](http://www.microbesonline.org/fasttree/)
 - [BioPython](https://biopython.org/)
+- [Clustal-omega](http://www.clustal.org/omega/)
 
 The YAML file provided in `Supporting/bad_mutations.yml` defines a [Conda](https://docs.conda.io/en/latest/) environment for BAD_Mutations. To install the Conda environment, run the following commands. **Note** if you are running on [MSI](https://www.msi.umn.edu/) systems, then you must run `module load python3` before using `conda`:
 
