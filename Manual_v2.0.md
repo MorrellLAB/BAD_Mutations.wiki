@@ -29,7 +29,7 @@
 
 `BAD_Mutations` contains five major subcommands: `setup`, `fetch`, `align`, `predict`, and `compile`. Both `setup` and `fetch` are meant to be run once, or very rarely. The `align` subcommand generates phylogenetic trees and multiple sequence alignments for input to the prediction scripts. The `predict` subcommand does the actual variant effect prediction. More information about how to run `BAD_Mutations` is available in the “Usage” section.
 
-Briefly, `BAD_Mutations` predicts deleterious variants using a sequence constraint approach. For a given query gene sequence and list of nonsynonmyous SNPs, a multiple sequence alignment among homologues is produced, and the given codons are tested for conservation. Variants that alter a codon with a high degree of conservation are inferred to be deleterious. More details on the procedure in `BAD_Mutations` is available in the “Methods” section.
+Briefly, `BAD_Mutations` predicts deleterious variants using a sequence constraint approach. For a given query gene sequence and list of nonsynonymous SNPs, a multiple sequence alignment among homologues is produced, and the given codons are tested for conservation. Variants that alter a codon with a high degree of conservation are inferred to be deleterious. More details on the procedure in `BAD_Mutations` is available in the “Methods” section.
 
 An alignment of phytochrome C (PhyC) used for prediction of a nonsynonymous SNP in barley is shown below.
 
@@ -67,27 +67,67 @@ or download a stable release as a ZIP file.
 `BAD_Mutations` requires that the following software is installed and available in your `$PATH` or `sys.path` in Python:
 
 -   [GNU Bash](https://www.gnu.org/software/bash/) >= 3.2
--   [Python](https://www.python.org/) >= 2.6.x
--   [Biopython](http://biopython.org/) 1.6x
--   [argparse](https://code.google.com/p/argparse/) (Python library) If using Python 2.6
+-   [Python](https://www.python.org/) >= 3.x
+-   [Biopython](http://biopython.org/) 1.7x
 -   [BLAST+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastDocs&DOC_TYPE=Download) >= 2.2.29
 -   [PASTA](http://www.cs.utexas.edu/~phylo/software/pasta/)
--   [HyPhy](http://hyphy.org/) 2.2.x
+-   [HyPhy](http://hyphy.org/) 2.3.x
 -   [cURL](http://curl.haxx.se/)
+-   [Clustal-omega](http://www.clustal.org/omega/)
+-   [Fasttree](http://microbesonline.org/fasttree/)
 
 Refer to each software's README or installation notes for installation instructions. You should use the precompiled binaries for BLAST+. Bash, Python, and cURL are usually standard on \*Nix systems, but some environments may not have these available by default. Note that if you plan to run many analyses in parallel, you should use a **single-threaded** version of HyPhy.
+
+### Installation of Conda Environment
+`BAD_Mutations` comes with a [Conda](https://docs.conda.io/en/latest/) environment file that will install the required dependencies for you. To use it, you must have an installation of Python 3 and the Conda framework. Once that is installed, you can install the environment by running
+
+```bash
+conda env create -f /path/to/BAD_Mutations/Supporting/bad_mutations.yml
+```
+This will take at least a few minutes to collect all of the required packages and install them. Once that is finished, activate the environment:
+
+```bash
+conda activate bad_mutations
+```
+
+`PASTA` requires that a certain environment variable be set for it to find the `MAFFT` program. This means you must edit some of the Conda startup scripts. run these commands to make the configuration directories:
+
+```bash
+mkdir -p \
+    ${CONDA_PREFIX}/etc/conda/activate.d \
+    ${CONDA_PREFIX}/etc/conda/deactivate.d
+
+touch \
+    ${CONDA_PREFIX}/etc/conda/activate.d/env_vars.sh \
+    ${CONDA_PREFIX}/etc/conda/deactivate.d/env_vars.sh
+```
+
+
+Then, edit `${CONDA_PREFIX}/etc/conda/activate.d/env_vars.sh` to look like the following:
+
+```bash
+#!/bin/sh
+export PASTA_TOOLS_DEVDIR="${CONDA_PREFIX}/bin"
+```
+
+Edit `${CONDA_PREFIX}/etc/conda/deactivate.d/env_vars.sh` to look like the following:
+
+```bash
+#!/bin/sh
+unset PASTA_TOOLS_DEVDIR
+```
+
+Deactivate and re-activate the Conda environment set the environment variable. You should now be able to run `BAD_Mutations` with all its dependencies.
 
 [Return to TOC](#toc)
 
 ## <a name="msi"></a>Instructions for UMN MSI
-This section is specific to using `BAD_Mutations` on the [University of Minnesoa Super Computing Institue](http://msi.umn.edu/) cluster. Our cluster uses the `module` command to add and remove certain programs from the user’s environment. The following commands should be run for `BAD_Mutations` on the cluster:
+This section is specific to using `BAD_Mutations` on the [University of Minnesota Super Computing Institute](http://msi.umn.edu/) cluster. Our cluster uses the `module` command to add and remove certain programs from the user’s environment. The following commands should be run for `BAD_Mutations` on the cluster (assuming the `bad_mutations` Conda environment has been installed):
 
-    $ module load python2
-    $ module load biopython
-    $ module load ncbi_blast+
-    $ module load hyphy/2.2.6_smp
-
-You will have to install the `PASTA` sequence alignment tool. Follow the instructions in the [PASTA](https://github.com/smirarab/pasta/blob/master/README.md) user manual. cURL should be available on MSI.
+```bash
+module load python3/3.7.4_anaconda2019.10
+conda activate bad_mutations
+```
 
 [Return to TOC](#toc)
 
@@ -163,10 +203,12 @@ The output of the `compile` command has all of the same information as the raw H
 ## <a name="basic"></a>Basic Invocation
 `BAD_Mutations` can be called from command line in a manner similar to UNIX programs. You must either set the executable flag on the script `BAD_Mutations.py`, or pass the script to the Python interpreter.
 
-    $ chmod +x BAD_Mutations.py
-    $ ./BAD_Mutations.py [Options] [Subcommand] [More Options ... ]
-    --OR--
-    $ python BAD_Mutations.py [Options] [Subcommand] [More Options ... ]
+```bash
+chmod +x BAD_Mutations.py
+./BAD_Mutations.py [Options] [Subcommand] [More Options ... ]
+#    --OR--
+python BAD_Mutations.py [Options] [Subcommand] [More Options ... ]
+```
 
 `BAD_Mutations` offers five subcommands, `setup`, `fetch`, `align`, `predict`, and `compile`. They are summarized below. As of the current version, `setup` and `compile` are not fully implemented.
 
@@ -273,63 +315,76 @@ The `compile` subcommand accepts the following options:
 ## <a name="examples"></a>Example Command Lines
 The following command line demonstrates the typical usage of `BAD_Mutations`. They will use the files that are present in the `Test_Data/` directory. The commands will assume you are running from the top-level of the cloned `BAD_Mutations` directory. Replace the paths to example files according to your current working directory.
 
-First, we will make the diretories necessary to hold output files
+First, we will make the directories necessary to hold output files
 
-    $ mkdir Output_Dir
-    $ mkdir Predictions_Dir
-    $ mkdir /scratch/BAD_Mutations_Data
-    $ mkdir /scratch/BAD_Mutations_Deps
+```bash
+mkdir Output_Dir
+mkdir Predictions_Dir
+mkdir /scratch/BAD_Mutations_Data
+mkdir /scratch/BAD_Mutations_Deps
+```
 
 This command will set up the environment for predicting in barley (*Hordeum vulgare*), with very verbose output:
 
-    $ ./BAD_Mutations.py -v DEBUG \
-                         setup \
-                         -b /scratch/BAD_Mutations_Data \
-                         -d /scratch/BAD_Mutations_Deps \
-                         -t 'hordeum_vulgare' \
-                         -e 0.05 \
-                         -c BAD_Mutations_Config.txt 2> Setup.log
+```bash
+./BAD_Mutations.py -v DEBUG \
+    setup \
+    -b /scratch/BAD_Mutations_Data \
+    -t 'hordeum_vulgare' \
+    -e 0.05 \
+    -c BAD_Mutations_Config.txt 2> Setup.log
+```
 
 Note that the species name is listed in all lowercase and with an underscore. This is because Ensembl stores information for barley under that name. Phytozome has its own naming scheme. You can run 
 
-    $ ./BAD_Mutations.py setup --list-species
+```bash
+./BAD_Mutations.py setup --list-species
+```
 
-to view a list of all species that are supported. The name given to the `-t` arugment must take the same form as the text printed by `--list-species`, including capitalization.
+to view a list of all species that are supported. The name given to the `-t` argument must take the same form as the text printed by `--list-species`, including capitalization.
 
 This command will download all of the necessary CDS sequences from both Phytozome and Ensembl Plants and convert them into BLAST databases:
 
-    $ ./BAD_Mutations.py -v DEBUG \
-                         fetch \
-                         -c BAD_Mutations_Config.txt \
-                         -u 'user@domain.com' \
-                         -p 'ReallyGoodPassword123' 2> Fetch.log
+```bash
+./BAD_Mutations.py -v DEBUG \
+    fetch \
+    -c BAD_Mutations_Config.txt \
+    -u 'user@domain.com' \
+    -p 'ReallyGoodPassword123' 2> Fetch.log
+```
 
 Note that you will need a free [JGI Genomes Portal](http://genome.jgi.doe.gov/) username and password to download data from Phytozome.
 
 This command will run BLAST against all the available databases using `CBF3.fasta` as a query, translate the sequences into amino acids, align them using `PASTA`, estimate a phylogeny, and save the results into `Output_Dir`.
 
-    $ ./BAD_Mutations.py -v DEBUG \
-                         align \
-                         -c BAD_Mutations_Config.txt \
-                         -f Test_Data/CBF3.fasta \
-                         -o Output_Dir 2> CBF3_Alignment.log
+```bash
+./BAD_Mutations.py -v DEBUG \
+    align \
+    -c BAD_Mutations_Config.txt \
+    -f Test_Data/CBF3.fasta \
+    -o Output_Dir 2> CBF3_Alignment.log
+```
 
 The following command will predict the functional impact of the variants listed in `CBF3.subs` using the multiple sequence alignment and phylogenetic tree for `CBF3.fasta`, saving the HyPhy report in `Predictions_Dir`:
 
-    $ ./BAD_Mutations.py -v DEBUG \
-                         predict \
-                         -c BAD_Mutations_Config.txt \
-                         -f Test_Data/CBF3.fasta \
-                         -a Output_Dir/CBF3_MSA.fasta \
-                         -r Output_Dir/CBF3_tree.tree \
-                         -s Test_Data/CBF3.subs \
-                         -o Predictions_Dir 2> CBF3_Predictions.log
+```bash
+./BAD_Mutations.py -v DEBUG \
+    predict \
+    -c BAD_Mutations_Config.txt \
+    -f Test_Data/CBF3.fasta \
+    -a Output_Dir/CBF3_MSA.fasta \
+    -r Output_Dir/CBF3_tree.tree \
+    -s Test_Data/CBF3.subs \
+    -o Predictions_Dir 2> CBF3_Predictions.log
+```
 
 Note that this step is slow! Then, you can compile the HyPhy report into a tabular file for generating predictions. Of course, for a single gene it is easy to read through the raw HyPhy report and find the relevant information.
 
-    $ ./BAD_Mutations.py -v DEBUG \
-                         compile \
-                         -P Predictions_Dir 2> Compile.log
+```bash
+./BAD_Mutations.py -v DEBUG \
+    compile \
+    -P Predictions_Dir 2> Compile.log
+```
 
 A full set of example data is available in the `Test_Data/` directory. There are example query FASTA files, substitution files, multiple sequence alignments built from Angiosperm sequences, phylogenetic trees, raw HyPhy reports, and a compiled HyPhy report. You will use the information in the compiled report to generate predictions. The example multiple sequence alignment, phylogenetic tree, and HyPhy report files were generated with a truncated set of grass species as a target. When you predict deleterious SNPs in your dataset, you should use a set of species that cover a deeper evolutionary history, to allow adequate divergence for dN and dS estimates.
 
@@ -343,18 +398,22 @@ A full set of example data is available in the `Test_Data/` directory. There are
 
 The configuration file is modeled after the configuration file of [STRUCTURE](http://pritchardlab.stanford.edu/structure.html)(Pritchard *et al.*, (2000)). A sample configuration file is shown below:
 
-    // Generated by 'setup' at 2015-10-07 19:09:09.622228
-    #define BASE /scratch/BAD_Mutations_Data
-    #define TARGET_SPECIES hordeum_vulgare
-    #define EVAL_THRESHOLD 0.05
+```
+// Generated by 'setup' at 2015-10-07 19:09:09.622228
+#define BASE /scratch/BAD_Mutations_Data
+#define TARGET_SPECIES hordeum_vulgare
+#define EVAL_THRESHOLD 0.05
 
-    // Program paths
-    #define BASH /usr/local/bin/bash
-    #define GZIP /usr/bin/gzip
-    #define SUM /usr/bin/sum
-    #define TBLASTX /usr/local/bin/tblastx
-    #define PASTA /usr/local/bin/run_pasta.py
-    #define HYPHY /usr/local/bin/HYPHYSP
+// Program paths
+#define BASH /usr/local/bin/bash
+#define GZIP /usr/bin/gzip
+#define SUM /usr/bin/sum
+#define TBLASTX /usr/local/bin/tblastx
+#define PASTA /usr/local/bin/run_pasta.py
+#define HYPHY /usr/local/bin/HYPHYSP
+#define CLUSTALO /usr/local/bin/clustalo
+#define FASTTREE /usr/local/bin/fasttree
+```
 
 [Return to TOC](#toc)
 
@@ -365,9 +424,9 @@ For a typical barley gene (~3,000 bp), `BAD_Mutations` can generate a phylogenet
 
 Predictions are generated in two stages: a dN/dS estimation phase and a per-site prediction phase. The dN/dS phase is slow; for the same ~3,000bp gene, the average time to estimate dN/dS is 11319.5 CPU-seconds (~3 CPU-hours), with a standard deviation of 10803.9 CPU-seconds (also ~3 CPU-hours). Per-site predictions are much faster, with an average runtime of 73.9 CPU-seconds, and a standard deviation of 67.8 CPU-seconds.
 
-In all, BLAST searching and predicting for a single barley gene takes an average of 3-4 CPU-hours to complete. The process is readily parallelizable on a gene-by-gene basis. This makes processing a complete dataset consisting of tens of thousands of genes feasible on a computing cluster.
+In all, BLAST searching and predicting for a single barley gene takes an average of 3-4 CPU-hours to complete. The process can be readily parallelized on a gene-by-gene basis. This makes processing a complete dataset consisting of tens of thousands of genes feasible on a computing cluster.
 
-Note, however, that runtimes will vary depending on the gene being analyzed. Genes that are rapidly evolving will take longer in the BLAST search, alignment, and prediction stages.
+Note, however, that run times will vary depending on the gene being analyzed. Genes that are rapidly evolving will take longer in the BLAST search, alignment, and prediction stages.
 
 [Return to TOC](#toc)
 
@@ -379,54 +438,5 @@ Evaluation of codons uses a likelihood ratio test (LRT) to give the probability 
 `BAD_Mutations` makes several assumptions in its prediction pipeline. First, putative homologues identified with BLAST are assumed to have conserved function across all of the species represented in the alignment. For some gene families, particularly those involved in pathogen recognition and defense, this assumption may not be true. Next, `BAD_Mutations` assumes that the sequences identified as homologous through sequence similarity are *orthologous*. This assumption is immanent in the multiple sequence alignment, as each site in the alignment is then assumed to be orthologous. For gene families that are highly duplicated (either proliferating, or due to a whole genome duplication event), this assumption may also be violated. That is, sequences identified through BLAST searching may be paralogous, and subject to a different mode of selection than purifying selection.
 
 As such, exercise caution when interpreting results from `BAD_Mutations`.
-
-[Return to TOC](#toc)
-
-# <a name="databases"></a>Data Sources
-As of October 2015, the following Angiosperm genomes (41) are available for use in Ensembl and Phytozome:
-
-| Species                   | Common Name          | Assembly Version | Annotation Version | Source         |
-|:--------------------------|:---------------------|:-----------------|:-------------------|:---------------|
-| *Aegilops tauschii*       | Goatgrass            | ASM34733v1       | 1                  | Ensembl Plants |
-| *Aquilegia coerulea*      | Columbine            | 1.1              | 1.1                | Phytozome 10   |
-| *Arabidopsis lyrata*      | Lyrate rockcress     | 1.0              | 1.0                | Phytozome 10   |
-| *Arabidopsis thaliana*    | Thale cress          | TAIR10           | TAIR10             | Phytozome 10   |
-| *Boechera stricta*        | Drummond’s rockcress | 1.2              | 1.2                | Phytozome 10   |
-| *Brachypodium distachyon* | Purple false brome   | 2.1              | 2.1                | Phytozome 10   |
-| *Brassica oleracea*       | Cabbage              | 2.1              | 2.1                | Ensembl Plants |
-| *Brassica rapa*           | Turnip mustard       | FPsc 1.3         | 1                  | Phytozome 10   |
-| *Capsella grandiflora*    | --                    | 1.1              | 1.1                | Phytozome 10   |
-| *Capsella rubella*        | Red shepherd’s purse | 1.0              | 1.0                | Phytozome 10   |
-| *Carica papaya*           | Papaya               | ASGPBv0.4        | ASGPBv0.4          | Phytozome 10   |
-| *Citrus clementina*       | Clementine           | 1.0              | clementine1.0      | Phytozome 10   |
-| *Citrus sinensis*         | Sweet orange         | 1.0              | orange1.1          | Phytozome 10   |
-| *Cucumis sativus*         | Cucumber             | 1.0              | 1.0                | Phytozome 10   |
-| *Eucalyptus grandis*      | Eucalyptus           | 2.0              | 2.0                | Phytozome 10   |
-| *Eutrema salsugineum*     | Salt cress           | 1.0              | 1.0                | Phytozome 10   |
-| *Fragaria vesca*          | Strawberry           | 1.1              | 1.1                | Phytozome 10   |
-| *Glycine max*             | Soybean              | a2               | a2.v1              | Phytozome 10   |
-| *Gossypium raimondii*     | Cotton               | 2.1              | 2.1                | Phytozome 10   |
-| *Hordeum vulgare*         | Barley               | 082214v1         | 1.0                | Ensembl Plants |
-| *Leersia perrieri*        | Cutgrass             | 1.4              | 1.0                | Ensembl Plants |
-| *Linum usitatissimum*     | Flax                 | 1.0              | 1.0                | Phytozome 10   |
-| *Malus domestica*         | Apple                | 1.0              | 1.0                | Phytozome 10   |
-| *Manihot esculenta*       | Cassava              | 6.0              | 6.1                | Phytozome 10   |
-| *Medicago truncatula*     | Barrel medic         | Mt4.0            | Mt4.0v1            | Phytozome 10   |
-| *Mimulus guttatus*        | Monkey flower        | 2.0              | 2.0                | Phytozome 10   |
-| *Musa acuminata*          | Banana               | MA1              | MA1                | Ensembl Plants |
-| *Oryza sativa*            | Asian rice           | IRGSP-1.0        | 7.0                | Phytozome 10   |
-| *Panicum virgatum*        | Switchgrass          | 1.0              | 1.1                | Phytozome 10   |
-| *Phaseolus vulgaris*      | Common bean          | 1.0              | 1.0                | Phytozome 10   |
-| *Populus trichocarpa*     | Western poplar       | 3.0              | 3.0                | Phytozome 10   |
-| *Prunus persica*          | Peach                | 2.0              | 2.1                | Phytozome 10   |
-| *Ricinus communis*        | Castor bean          | 0.1              | 0.1                | Phytozome 10   |
-| *Setaria italica*         | Foxtail millet       | 2.0              | 2.1                | Phytozome 10   |
-| *Solanum lycopersicum*    | Tomato               | SL2.50           | iTAG2.3            | Phytozome 10   |
-| *Solanum tuberosum*       | Potato               | 3\_2.1.10        | 3.4                | Phytozome 10   |
-| *Sorghum bicolor*         | Milo                 | 2.0              | 2.1                | Phytozome 10   |
-| *Theobroma cacao*         | Cacao                | 1.0              | 1.0                | Phytozome 10   |
-| *Triticum urartu*         | Red wild einkorn     | ASM34745v1       | 1                  | Ensembl Plants |
-| *Vitis vinifera*          | Grape                | Genoscope.12X    | Genoscope.12X      | Phytozome 10   |
-| *Zea mays*                | Maize                | 6a               | 6a                 | Phytozome 10   |
 
 [Return to TOC](#toc)
