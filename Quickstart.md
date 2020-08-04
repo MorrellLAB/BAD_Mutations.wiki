@@ -12,7 +12,7 @@ python BAD_Mutations.py setup \
     -c /path/to/config.txt
 ```
 
-## Downlaod CDS Files
+## Download CDS Files
 After writing a config file, use the `fetch` subcommand to pull the CDS files from public repositories and convert them to BLAST databases. You may omit the `-u` and `-p` options if you do not want to type your username and password as plain text into a terminal (this is probably a good thing).
 
 ```bash
@@ -28,7 +28,7 @@ python BAD_Mutations.py fetch \
 Use the `VeP_to_Subs.py` supporting script to generate the "long" substitutions file and the per-transcript substitutions files.
 
 ```bash
-mkdir -p /path/to/per-transcript/substutitions/directory
+mkdir -p /path/to/per-transcript/substitutions/directory
 python Supporting/VeP_to_Subs.py \
     /path/to/VeP_report.txt.gz \
     /path/to/long_substitutions.txt \
@@ -39,7 +39,7 @@ python Supporting/VeP_to_Subs.py \
 TBD
 
 ## Generate Alignments and Trees
-Generate multiple sequence alignments of putative homologues using the CDS query sequences. THis runs on a transcript-by-transcript basis, so you can use a tool like [GNU Parallel](https://www.gnu.org/software/parallel/) to run many concurrently.
+Generate multiple sequence alignments of putative homologues using the CDS query sequences. This runs on a transcript-by-transcript basis, so you can use a tool like [GNU Parallel](https://www.gnu.org/software/parallel/) to run many concurrently.
 
 ```bash
 python BAD_Mutations.py align \
