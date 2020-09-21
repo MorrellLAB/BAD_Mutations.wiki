@@ -16,14 +16,14 @@ git checkout dev
 ## Installing Dependencies
 BAD_Mutations requires the following packages:
 
-- Python 3.x
-- [PASTA](https://github.com/smirarab/pasta)
-- [HyPhy 2.3](http://hyphy.org/resources/)
-- [BLAST+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastDocs&DOC_TYPE=Download)
-- [MAFFT](https://mafft.cbrc.jp/alignment/software/)
-- [FastTree](http://www.microbesonline.org/fasttree/)
-- [BioPython](https://biopython.org/)
-- [Clustal-omega](http://www.clustal.org/omega/)
+-   Python 3.x
+-   [PASTA](https://github.com/smirarab/pasta)
+-   [HyPhy 2.3](http://hyphy.org/resources/)
+-   [BLAST+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastDocs&DOC_TYPE=Download)
+-   [MAFFT](https://mafft.cbrc.jp/alignment/software/)
+-   [FastTree](http://www.microbesonline.org/fasttree/)
+-   [BioPython](https://biopython.org/)
+-   [Clustal-omega](http://www.clustal.org/omega/)
 
 The YAML file provided in `Supporting/bad_mutations.yml` defines a [Conda](https://docs.conda.io/en/latest/) environment for BAD_Mutations. To install the Conda environment, run the following commands. **Note** if you are running on [MSI](https://www.msi.umn.edu/) systems, then you must run `module load python3` before using `conda`:
 
@@ -58,6 +58,12 @@ Edit `${CONDA_PREFIX}/etc/conda/deactivate.d/env_vars.sh` to look like the follo
 unset PASTA_TOOLS_DEVDIR
 ```
 
-Deactivate and re-activate the Conda environment set the environment variable. You should now be able to run BAD_Mutations with all its dependencies.
+Deactivate and re-activate the Conda environment to set the environment variable. You should now be able to run BAD_Mutations with all its dependencies. This uses the commands below:
+
+```bash
+conda deactivate
+conda activate bad_mutations
+```
+
 
 If you cannot use Conda, then these packages are available in most package managers for Linux. They are also available via [Homebrew](https://brew.sh/) for MacOS.
