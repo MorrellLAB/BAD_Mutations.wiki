@@ -25,13 +25,13 @@
 - [Data Sources](#databases)
 
 # <a name="overview"></a>Overview
-`BAD_Mutations` (**B**LAST-**A**ligned-**D**eleterious?) performs a likelihood ratio test (LRT) for the prediction of deleterious variants. The package is comprised of Python and Bourne Again Shell (BASH) scripts. The LRT uses a [HyPhy](http://hyphy.org/w/index.php/Main_Page) script. `BAD_Mutations` was written with Python 2 syntax, but conversion to Python 3 is planned. `BAD_Mutations` is designed to be run from the command line. Running from an interactive Python environment is not recommended nor supported.
+`BAD_Mutations` (**B**LAST-**A**ligned-**D**eleterious?) performs a likelihood ratio test (LRT) for the prediction of deleterious variants. The package is comprised of Python and Bourne Again Shell (BASH) scripts. The LRT uses a [HyPhy](http://hyphy.org/w/index.php/Main_Page) script. `BAD_Mutations` was originally written with Python 2 syntax, but is being fully converted for Python 3. `BAD_Mutations` is designed to be run from the command line. Running from an interactive Python environment is not recommended nor supported.
 
 `BAD_Mutations` contains five major subcommands: `setup`, `fetch`, `align`, `predict`, and `compile`. Both `setup` and `fetch` are meant to be run once, or very rarely. The `align` subcommand generates phylogenetic trees and multiple sequence alignments for input to the prediction scripts. The `predict` subcommand does the actual variant effect prediction. More information about how to run `BAD_Mutations` is available in the “Usage” section.
 
 Briefly, `BAD_Mutations` predicts deleterious variants using a sequence constraint approach. For a given query gene sequence and list of nonsynonymous SNPs, a multiple sequence alignment among homologues is produced, and the given codons are tested for conservation. Variants that alter a codon with a high degree of conservation are inferred to be deleterious. More details on the procedure in `BAD_Mutations` is available in the “Methods” section.
 
-An alignment of phytochrome C (PhyC) used for prediction of a nonsynonymous SNP in barley is shown below.
+An alignment of phytochrome C (*PhyC*) used for prediction of a nonsynonymous SNP in barley is shown below.
 
 ![Alignment](alignment.png)
 
@@ -46,7 +46,7 @@ The one-letter amino acid code for the derived state of the variant is shown on 
 [Return to TOC](#toc)
 
 # <a name="citation"></a>Citation
-The model used to estimate codon conservation and predict which variants are deleterious is reported in Chun and Fay (2009). The actual software package is first used in [Kono *et al.* (2016)](https://doi.org/10.1093/molbev/msw102), with the [preprint](http://biorxiv.org/content/early/2016/05/12/033175) available in BioRxiv. `BAD_Mutations` has a formal publication [Kono *et al.* (2018)](https://doi.org/10.1534/g3.118.200563) with [preprint version](https://www.biorxiv.org/content/early/2017/02/27/112318).
+The model used to estimate codon conservation and predict which variants are deleterious is reported in [Chun and Fay (2009)](https://doi.org/10.1101/gr.092619.109). The actual software package is first used in [Kono *et al.* (2016)](https://doi.org/10.1093/molbev/msw102), with the [preprint](http://biorxiv.org/content/early/2016/05/12/033175) available in BioRxiv. `BAD_Mutations` has a formal publication [Kono *et al.* (2018)](https://doi.org/10.1534/g3.118.200563) with [preprint version](https://www.biorxiv.org/content/early/2017/02/27/112318). BAD_Mutations was updated when used in an examination of the fate of deleterious variants in barley genomic prediction experiment as reported by [Kono *et al.* (2019)](https://doi.org/10.1534/genetics.119.302733)
 
 `BAD_Mutations` was primarily written by Thomas J.Y. Kono and Paul J. Hoffman. The HYPHY script for estimating codon conservation was written by Justin C. Fay. Testing was performed by Chaochih Liu, Felipe Reyes, and Skylar Wyant. Rigorous comparison to related software was performed by Justin C. Fay and Li Lei.
 
@@ -70,7 +70,7 @@ git checkout dev
 ```
 
 # <a name="dependencies"></a>Dependencies
-`BAD_Mutations` is written to run in a UNIX-like environment. It has been successfully run on both Apple OS X and GNU/Linux. It is not supported on Microsoft Windows. It has not been tested on other variants of commercial UNIX.
+`BAD_Mutations` is written to run in a UNIX-like environment. It has been successfully run on both Apple MacOS and GNU/Linux. It is not supported on Microsoft Windows. It has not been tested on other variants of commercial UNIX.
 
 `BAD_Mutations` requires that the following software is installed and available in your `$PATH` or `sys.path` in Python:
 
@@ -87,7 +87,7 @@ git checkout dev
 Refer to each software's README or installation notes for installation instructions. You should use the precompiled binaries for BLAST+. Bash, Python, and cURL are usually standard on \*Nix systems, but some environments may not have these available by default. Note that if you plan to run many analyses in parallel, you should use a **single-threaded** version of HyPhy.
 
 ### Installation of Conda Environment
-`BAD_Mutations` comes with a [Conda](https://docs.conda.io/en/latest/) environment file that will install the required dependencies for you. To use it, you must have an installation of Python 3 and the Conda framework. Once that is installed, you can install the environment by running
+`BAD_Mutations` comes with a [Conda](https://docs.conda.io/en/latest/) environment file that will install the required dependencies for the program. To use it, you must have an installation of Python 3 and the Conda framework. Once that is installed, you can install the environment by running
 
 ```bash
 git clone https://github.com/MorrellLAB/BAD_Mutations.git
@@ -141,7 +141,7 @@ conda activate bad_mutations
 [Return to TOC](#toc)
 
 # <a name="inputs"></a>Input Files
-Input files should be plain text with UNIX line endings (LF). `BAD_Mutations` takes a FASTA file containing the query coding sequence, and a text file with the list of codons to predict. The coding sequence does not have to start with ATG, but it should be supplied in the 5ʹ to 3ʹ direction, and its length should be a multiple of 3. The codons should be supplied as numerical offsets with respect to the provided FASTA file, with counting starting from 1 and one codon listed per line. The substitutions file may optionally have a second field with a SNP identifier.
+Input files should be plain text with UNIX line endings (LF). `BAD_Mutations` takes a FASTA file containing the query coding sequence, and a text file with the list of codons to predict. The coding sequence does not have to start with ATG, but it should be supplied in the 5ʹ to 3ʹ direction, and its length should be a multiple of 3. The codons should be supplied as numerical offsets with respect to the provided FASTA file, with counting starting from 1 and one codon listed per line. The substitutions file may optionally have a second field with a SNP identifier. We provide a supporting program `VeP_to_Subs.py`in the `Supporting` directory that will convert [Variant Effect Predictor (VeP)](http://m.ensembl.org/info/docs/tools/vep/) output to `BAD_Mutations` input format.
 
 There is no programmatic means of enforcing the consistency of directionality between the FASTA file and the substitutions file. This means it is possible to submit them in the reverse order, but keep in mind that the coordinates must match in order for the predictions to be valid.
 
@@ -189,14 +189,15 @@ Because the HyPhy script traverses the alignment from end-to-end, the test secti
 | P-value          | Float       | A _p_-value for the likelihood ratio test                                            |
 | SeqCount         | Integer     | Number of non-gap amino acid residues in the alignment at that position              |
 | Alignment        | String      | Alignment column, showing amino acids and gaps                                       |
-| RefereceAA       | String      | Amino acid state in reference species                                                |
+| ReferenceAA       | String      | Amino acid state in reference species                                                |
 | MaskedConstraint | Float       | A constraint value for the codon across the phylogeny, without the reference species |
 | MaskedP-value    | Float       | A _p_-value for the likelihood ratio test, without the reference species             |
 
 [Return to TOC](#toc)
 
 ## <a name="compiledreport"></a>Compiled HyPhy Report
-The output of the `compile` command has all of the same information as the raw HyPhy report, but also includes columns for transcript ID and amino acid position. These additional columns are prepended to the columns listed above, and are called `GeneID` and `CDSPos`, respectively. The `GeneID` column contains the transcript or gene name, taken from the query FASTA file. The `CDSPos` column contains the **1-based** amino acid residue number that has a nonsynonymous SNP, as calculated from the raw HyPhy output. The fields are tab-delimited. **Warining!!!The logistic P value calculated in this step is only valid for the 41 genomes! If you have the more aligned genome, please use a heuristic way to determine the deleterious variants.**
+The output of the `compile` command has all of the same information as the raw HyPhy report, but also includes columns for transcript ID and amino acid position. These additional columns are prepended to the columns listed above, and are called `GeneID` and `CDSPos`, respectively. The `GeneID` column contains the transcript or gene name, taken from the query FASTA file. The `CDSPos` column contains the **1-based** amino acid residue number that has a nonsynonymous SNP, as calculated from the raw HyPhy output. The fields are tab-delimited.
+**Warning!!! The logistic _p_-value calculated in this step is only valid for the 41 genomes in [Kono *et al.* 2018](https://doi.org/10.1534/g3.118.200563). For new alignments using additional species, please use a heuristic approach to identify a cutoff to identify deleterious variants.**
 
 ## <a name="predictions"></a>Making Deleterious Predictions
 `BAD_Mutations` merely implements a likelihood ratio test, and does not generate hard predictions on whether or not individual variants are deleterious. Criteria for determining significance, such as site filtering and correction for multiple testing, are left for the user to decide. For example, one simple method for multiple test correction is to apply a Bonferroni correction, with the number of codons with nonsynonymous variants as the number of tests performed. An additional heuristic could be the number of non-gap amino acid residues in the multiple sequence alignment must be greater than 10 for a site to be considered for prediction. Since these specific procedures and criteria will vary from study to study, we do not make any assumptions as to how the user will filter and interpret results.
@@ -204,7 +205,7 @@ The output of the `compile` command has all of the same information as the raw H
 [Return to TOC](#toc)
 
 ## <a name="ancestral"></a>Inferring Ancestral States
-`BAD_Mutations` does not infer ancestral states for SNPs, as there are many preexisting tools to perform this operation. The resources available to infer ancestral state will vary by research system, so it is not possible to implement a solution that will work in every case. `BAD_Mutations` may, however, be used to prepare data for inference of ancestral state, once an approach is chosen. Simply remove all species' CDS sequences from the `base` directory except those that will be used to infer ancestral state, and use the `align` subcommand to produce a MSA and tree. These may then be used in heuristic, parismony, or maximum-likelihood ancestral state inference appraoches. An implementation of this may be present in future versions of `BAD_Mutations`, but it is not planned for any upcoming releases.
+`BAD_Mutations` does not infer ancestral states for SNPs, as there are many preexisting tools to perform this operation. The resources available to infer ancestral state will vary by research system, so it is not possible to implement a solution that will work in every case. `BAD_Mutations` may, however, be used to prepare data for inference of ancestral state, once an approach is chosen. Simply remove all species' CDS sequences from the `base` directory except those that will be used to infer ancestral state, and use the `align` subcommand to produce a MSA and tree. These may then be used in heuristic, parsimony, or maximum-likelihood ancestral state inference approaches. An implementation of this may be present in future versions of `BAD_Mutations`, but it is not planned for any upcoming releases.
 
 [Return to TOC](#toc)
 
@@ -250,7 +251,7 @@ The `setup` subcommand takes the following options:
 | Option          | Value        | Description                                                                                                                                                                                |
 |:----------------|:-------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `--list-species` | NA           | Show all species databases available.                                                                                                                                                      |
-| `-c/--config`    | \[FILE\]     | Where to store the configuration file. Defaults to `LRTPredict_Config.txt`.                                                                                                                |
+| `-c/--config`    | \[FILE\]     | Name of the configuration file. Defaults to `LRTPredict_Config.txt`.                                                                                                                     |
 | `-b/--base`      | \[DIR\]      | Directory to store the BLAST databases. Defaults to the current directory.                                                                                                                 |
 | `-d/--deps-dir`  | \[DIR\]      | Directory to download and store the dependencies. Defaults to current directory.                                                                                                           |
 | `-t/--target`    | \[SP\_NAME\] | Target species name. Must be one of the species (case sensitive) given by `--list-species`. This species will be excluded from the prediction pipeline to avoid reference bias. No default. |
@@ -259,7 +260,7 @@ The `setup` subcommand takes the following options:
 [Return to TOC](#toc)
 
 ### <a name="fetch"></a>The `fetch` Subcommand
-The `fetch` subcommand creates the necessary BLAST databases for identifying homologues. It will fetch gzipped CDS FASTA files from both Phytozome 10 and Ensembl Plants, unzip them, and convert them into BLAST databases. Fetching data from Phytozome requires a (free) account with the [JGI Genome Portal](http://genome.jgi.doe.gov/). Note that not every genome sequence in Phytozome is available to be used for this analysis. Check the species info page on Phytozome for specific data usage policies.
+The `fetch` subcommand creates the necessary BLAST databases for identifying homologues. It will fetch gzipped CDS FASTA files from both Phytozome 10 and Ensembl Plants, unzip them, and convert them into BLAST databases. Fetching data from Phytozome requires a (free) account with the [JGI Genome Portal](http://genome.jgi.doe.gov/). Note that not every genome sequence in Phytozome is available to be used for this analysis. Check the species information page on Phytozome for specific data usage policies.
 
 The `fetch` subcommand accepts the following options:
 
@@ -344,7 +345,7 @@ This command will set up the environment for predicting in barley (*Hordeum vulg
     -c BAD_Mutations_Config.txt 2> Setup.log
 ```
 
-Note that the species name is listed in all lowercase and with an underscore. This is because Ensembl stores information for barley under that name. Phytozome has its own naming scheme. You can run 
+Note that the species name is listed in all lowercase and with an underscore. This is because Ensembl stores information for barley under that name. Phytozome has its own naming scheme. You can run
 
 ```bash
 ./BAD_Mutations.py setup --list-species
@@ -405,7 +406,7 @@ A full set of example data is available in the `Test_Data/` directory. There are
 # <a name="config"></a>Configuration File Format
 **NOTE:** The configuration file format is under revision (in a new git branch) and is planned to change soon. This section of the manual will be updated when the new file format is deployed. The format will follow the specifications used by the Python [ConfigParser](https://docs.python.org/2/library/configparser.html) module.
 
-The configuration file is modeled after the configuration file of [STRUCTURE](http://pritchardlab.stanford.edu/structure.html)(Pritchard *et al.*, (2000)). A sample configuration file is shown below:
+The configuration file is modeled after the configuration file of [STRUCTURE](http://web.stanford.edu/group/pritchardlab/structure.html) [Pritchard *et al.* (2000)](https://www.genetics.org/content/155/2/945). A sample configuration file is shown below:
 
 ```
 // Generated by 'setup' at 2015-10-07 19:09:09.622228
@@ -440,9 +441,9 @@ Note, however, that run times will vary depending on the gene being analyzed. Ge
 [Return to TOC](#toc)
 
 # <a name="methods"></a>Methods
-`BAD_Mutations` uses TBLASTX to identify genes that are homologous to the query sequence based on translated similarity. Hits that are above the user-supplied E-value threshold are excluded. Once a list of orthlogues is identified, `BAD_Mutations` translates the sequences into amino acids, and aligns them with PASTA. A phylogenetic tree of the species is also estimated from the alignment. The alignment is then back-translated using the original nucleotide sequence hits from their respective BLAST databases. This alignment is then supplied to the prediction script, where the query codons are evaluated using HyPhy.
+`BAD_Mutations` uses TBLASTX to identify genes that are homologous to the query sequence based on translated similarity. Hits that are above the user-supplied E-value threshold are excluded. Once a list of orthologues is identified, `BAD_Mutations` translates the sequences into amino acids, and aligns them with PASTA. A phylogenetic tree of the species is also estimated from the alignment. The alignment is then back-translated using the original nucleotide sequence hits from their respective BLAST databases. This alignment is then supplied to the prediction script, where the query codons are evaluated using HyPhy.
 
-Evaluation of codons uses a likelihood ratio test (LRT) to give the probability that a nonsynonymous SNP is deleterious. First, the ratio of the local synonymous and nonsynonymous substitution rates (dN/dS) is estimated from the gene alignment. Then, using those rates and the estimated phylogenetic relationship among the sequences, the program tests the likelihood of the queried codon evolving under selective constraint against the likelihood of it evolving neutrally. For a full description of the statistical model used, see [Chun and Fay (2009)](http://genome.cshlp.org/content/19/9/1553.abstract).
+Evaluation of codons uses a likelihood ratio test (LRT) to give the probability that a nonsynonymous SNP is deleterious. First, the ratio of the local synonymous and nonsynonymous substitution rates (dN/dS) is estimated from the gene alignment. Then, using those rates and the estimated phylogenetic relationship among the sequences, the program tests the likelihood of the queried codon evolving under selective constraint against the likelihood of it evolving neutrally. For a full description of the statistical model used, see [Chun and Fay (2009)](https://doi.org/10.1101/gr.092619.109).
 
 `BAD_Mutations` makes several assumptions in its prediction pipeline. First, putative homologues identified with BLAST are assumed to have conserved function across all of the species represented in the alignment. For some gene families, particularly those involved in pathogen recognition and defense, this assumption may not be true. Next, `BAD_Mutations` assumes that the sequences identified as homologous through sequence similarity are *orthologous*. This assumption is immanent in the multiple sequence alignment, as each site in the alignment is then assumed to be orthologous. For gene families that are highly duplicated (either proliferating, or due to a whole genome duplication event), this assumption may also be violated. That is, sequences identified through BLAST searching may be paralogous, and subject to a different mode of selection than purifying selection.
 
