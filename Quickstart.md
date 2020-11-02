@@ -39,7 +39,7 @@ python Supporting/VeP_to_Subs.py \
 TBD
 
 ## Generate Alignments and Trees
-Generate multiple sequence alignments of putative homologues using the CDS query sequences. This runs on a transcript-by-transcript basis, so you can use a tool like [GNU Parallel](https://www.gnu.org/software/parallel/) to run many concurrently.
+Generate multiple sequence alignments of putative homologues using the CDS query sequences. This runs on a transcript-by-transcript basis, so you can use a tool like [GNU Parallel](https://www.gnu.org/software/parallel/) to run many concurrently. To parallelize, split the all CDS fasta file in your species of interest into either a) one sequence per file or b) one gene per file. Each of these “split” files can then be passed to the -f option.
 
 ```bash
 python BAD_Mutations.py align \
